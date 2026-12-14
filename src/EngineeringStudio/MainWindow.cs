@@ -17,6 +17,9 @@ public sealed class MainWindow : Window
     {
         Title = "Engineering Studio";
 
+        // Closing the main window ends the app, including torn-out tab windows.
+        Closed += (_, _) => Application.Current.Exit();
+
         var errors = new List<string>();
         var dir = ProjectConfig.FindProjectsDir();
         _projects = dir == null ? new() : ProjectConfig.LoadAll(dir, errors);
