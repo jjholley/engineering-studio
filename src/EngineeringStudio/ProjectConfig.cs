@@ -1,30 +1,58 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace EngineeringStudio;
 
-// One JSON file per design project, kept in the repo's projects folder.
-public sealed record ProjectConfig(string Name, string OnshapeUrl, string FluxUrl, string ExportFolder)
+public sealed record DocLink(string Name, string Url)
 {
-    private const string DefaultProject = "projects/cosmos-launcher.json";
+    public override string ToString() => Name;
+}
 
-    public static ProjectConfig Load(string path) =>
-        JsonSerializer.Deserialize<ProjectConfig>(File.ReadAllText(path),
-            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
-        ?? throw new InvalidDataException("Empty project file: " + path);
+// One JSON file per design project, kept in the repo's projects folder.
+public sealed record ProjectConfig(
+    string Name,
+    string? Description,
+    List<DocLink>? Onshape,
+    List<DocLink>? Flux,
+    string? ExportFolder)
+{
+    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
 
-    // Use the first command-line argument if given, otherwise look for the
-    // default project by walking up from the build output folder to the repo.
-    public static string FindPath(string[] args)
+    public IReadOnlyList<DocLink> OnshapeDocs => Onshape ?? new List<DocLink>();
+    public IReadOnlyList<DocLink> FluxDocs => Flux ?? new List<DocLink>();
+
+    public override string ToString() => Name;
+
+    // Loads every projects/*.json. A file that fails to parse is reported, not fatal.
+    public static List<ProjectConfig> LoadAll(string dir, List<string> errors)
     {
-        if (args.Length > 1) return Path.GetFullPath(args[1]);
+        var projects = new List<ProjectConfig>();
+        foreach (var file in Directory.GetFiles(dir, "*.json").OrderBy(f => f))
+        {
+            try
+            {
+                var p = JsonSerializer.Deserialize<ProjectConfig>(File.ReadAllText(file), Options);
+                if (p != null) projects.Add(p);
+            }
+            catch (Exception ex)
+            {
+                errors.Add(Path.GetFileName(file) + ": " + ex.Message);
+            }
+        }
+        return projects;
+    }
 
+    // Walks up from the build output folder to find the repo's projects folder.
+    public static string? FindProjectsDir()
+    {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
         {
-            var candidate = Path.Combine(dir.FullName, DefaultProject);
-            if (File.Exists(candidate)) return candidate;
+            var candidate = Path.Combine(dir.FullName, "projects");
+            if (Directory.Exists(candidate)) return candidate;
         }
-        throw new FileNotFoundException("Could not find " + DefaultProject);
+        return null;
     }
 }

@@ -1,13 +1,16 @@
 {
   "name": "Nosotros Cosmos small launcher",
-  "onshapeUrl": "https://cad.onshape.com/documents/0bf41667eaad401c7c665166/w/56cc95e603e35bed54b973d5",
-  "fluxUrl": "https://www.flux.ai/thegoatman7/nc-p-0164-v3-launch-box-board-from-blocks~z0",
-  "exportFolder": "C:/Code/nosotros_cosmos/small_launcher/cad/exports",
-  "otherLinks": {
-    "NC-A-0001 Small Launcher System (Onshape)": "https://cad.onshape.com/documents/0033e28f9b0ea7e28b2b0ebc/w/f421a8008e8faa56a2a0a4c7",
-    "NC-A-0200 Launch Pad (Onshape)": "https://cad.onshape.com/documents/ddb260532672ea49eb3bd210/w/8919aee80c6be73fb1dbb87f",
-    "NC-A-0300 Pad Junction Box (Onshape)": "https://cad.onshape.com/documents/a3f250ef9e52c07b1e979cd6/w/1420d3efd55fa672a8642259",
-    "NC-P-0165 door LED strip (Flux)": "https://www.flux.ai/thegoatman7/nc-p-0165-a-door-led-strip~y5",
-    "NC-P-0178 master LED board (Flux)": "https://www.flux.ai/thegoatman7/nc-p-0165-b-master-led-board~a2"
-  }
+  "description": "Launch box, launch pad and pad junction box, with the launch box main board and LED boards.",
+  "onshape": [
+    { "name": "NC-A-0001 Small Launcher System", "url": "https://cad.onshape.com/documents/0033e28f9b0ea7e28b2b0ebc/w/f421a8008e8faa56a2a0a4c7" },
+    { "name": "NC-A-0100 Launch Box", "url": "https://cad.onshape.com/documents/0bf41667eaad401c7c665166/w/56cc95e603e35bed54b973d5" },
+    { "name": "NC-A-0200 Launch Pad", "url": "https://cad.onshape.com/documents/ddb260532672ea49eb3bd210/w/8919aee80c6be73fb1dbb87f" },
+    { "name": "NC-A-0300 Pad Junction Box", "url": "https://cad.onshape.com/documents/a3f250ef9e52c07b1e979cd6/w/1420d3efd55fa672a8642259" }
+  ],
+  "flux": [
+    { "name": "NC-P-0164 Launch box main board", "url": "https://www.flux.ai/thegoatman7/nc-p-0164-v3-launch-box-board-from-blocks~z0" },
+    { "name": "NC-P-0165 Door LED strip", "url": "https://www.flux.ai/thegoatman7/nc-p-0165-a-door-led-strip~y5" },
+    { "name": "NC-P-0178 Master LED board", "url": "https://www.flux.ai/thegoatman7/nc-p-0165-b-master-led-board~a2" }
+  ],
+  "exportFolder": "C:/Code/nosotros_cosmos/small_launcher/cad"
 }
