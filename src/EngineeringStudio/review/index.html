@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; margin: 24px; background: #1e1e1e; color: #ddd; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { color: #999; }
+  section { border: 1px solid #444; border-radius: 8px; padding: 12px 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <h1 id="project">Review</h1>
+  <p>Review monitor. The panels below are placeholders for the next steps.</p>
+  <section><h2>Merged BOM</h2><p>Onshape BOM CSV plus Flux BOM, joined on the refdes mapping.</p></section>
+  <section><h2>Assistant</h2><p>Questions about views, calculations and design choices.</p></section>
+  <script>
+    const name = new URLSearchParams(location.search).get("project");
+    if (name) document.getElementById("project").textContent = "Review: " + name;
+  </script>
+</body>
+</html>
