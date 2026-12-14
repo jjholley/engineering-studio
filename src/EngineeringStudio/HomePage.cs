@@ -131,6 +131,7 @@ public sealed class HomePage : UserControl
             await Task.Delay(2000); // let single-page apps finish their own redirects
 
             var final = probe.CoreWebView2.Source.ToLowerInvariant();
+            Log.Write($"probe: {url} ended at {final}");
             var signedOut = new[] { "signin", "sign-in", "login", "signup" }.Any(m => final.Contains(m));
             status.Text = signedOut ? "Sign in needed" : "Signed in";
             open.Content = signedOut ? "Sign in" : open.Content;
@@ -138,6 +139,7 @@ public sealed class HomePage : UserControl
         catch (Exception ex)
         {
             status.Text = "Check failed: " + ex.Message;
+            Log.Write("probe: failed " + ex);
         }
         finally
         {

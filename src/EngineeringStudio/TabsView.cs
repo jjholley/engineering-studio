@@ -61,8 +61,21 @@ public sealed class TabsView : UserControl
 
     private static async Task LoadAsync(WebView2 view, string url)
     {
-        await view.EnsureCoreWebView2Async(await WebEnv.GetAsync());
-        view.Source = new Uri(url);
+        try
+        {
+            Log.Write("tab: initialising browser for " + url);
+            await view.EnsureCoreWebView2Async(await WebEnv.GetAsync());
+            var core = view.CoreWebView2;
+            core.NavigationCompleted += (_, e) => Log.Write(
+                $"tab: navigation completed success={e.IsSuccess} status={e.WebErrorStatus} http={e.HttpStatusCode} url={core.Source}");
+            core.ProcessFailed += (_, e) => Log.Write($"tab: browser process failed kind={e.ProcessFailedKind} reason={e.Reason}");
+            view.Source = new Uri(url);
+            Log.Write($"tab: navigating, control size {view.ActualWidth}x{view.ActualHeight}");
+        }
+        catch (Exception ex)
+        {
+            Log.Write("tab: load failed " + ex);
+        }
     }
 
     private void OnTabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)

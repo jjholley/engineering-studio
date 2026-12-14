@@ -37,6 +37,8 @@ public sealed class MainWindow : Window
         ShowHome(_projects.FirstOrDefault());
     }
 
+    public void OpenForTest(string url) => _tabs.OpenWeb("Self-test", url);
+
     private UIElement ProjectBrowser()
     {
         var tree = new TreeView { SelectionMode = TreeViewSelectionMode.None };
