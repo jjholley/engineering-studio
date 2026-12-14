@@ -21,7 +21,17 @@ public sealed class TabsView : UserControl
     {
         _owner = owner;
         _closeWhenEmpty = closeWhenEmpty;
-        Tabs = new TabView { CanTearOutTabs = true, IsAddTabButtonVisible = false };
+        // Stretch explicitly: otherwise the TabView sizes to its content and a web page,
+        // which asks for no height of its own, gets 0 px.
+        Tabs = new TabView
+        {
+            CanTearOutTabs = true,
+            IsAddTabButtonVisible = false,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+        VerticalAlignment = VerticalAlignment.Stretch;
+        HorizontalAlignment = HorizontalAlignment.Stretch;
         Tabs.TabCloseRequested += OnTabCloseRequested;
         Tabs.TabTearOutWindowRequested += OnTearOutWindowRequested;
         Tabs.TabTearOutRequested += OnTearOutRequested;
@@ -67,7 +77,7 @@ public sealed class TabsView : UserControl
             await view.EnsureCoreWebView2Async(await WebEnv.GetAsync());
             var core = view.CoreWebView2;
             core.NavigationCompleted += (_, e) => Log.Write(
-                $"tab: navigation completed success={e.IsSuccess} status={e.WebErrorStatus} http={e.HttpStatusCode} url={core.Source}");
+                $"tab: navigation completed success={e.IsSuccess} status={e.WebErrorStatus} http={e.HttpStatusCode} url={core.Source} size={view.ActualWidth}x{view.ActualHeight}");
             core.ProcessFailed += (_, e) => Log.Write($"tab: browser process failed kind={e.ProcessFailedKind} reason={e.Reason}");
             view.Source = new Uri(url);
             Log.Write($"tab: navigating, control size {view.ActualWidth}x{view.ActualHeight}");
